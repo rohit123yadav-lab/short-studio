@@ -1,0 +1,80 @@
+name: Make and upload a Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        type: choice
+        options: [draft, render]
+        default: draft
+      draft_id:
+        description: "For render: draft file name without .json"
+        type: string
+      upload:
+        description: "Upload to YouTube?"
+        type: boolean
+        default: false
+      privacy:
+        description: "Privacy if uploading"
+        type: choice
+        options: [private, unlisted, public]
+        default: private
+  schedule:
+    - cron: "30 3 * * 1,3,5"   # drafts Mon, Wed, Fri, 09:00 India time
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts
+  cancel-in-progress: false
+
+jobs:
+  short:
+    # Scheduled runs only write drafts, after you set AUTO_DRAFT=true
+    if: github.event_name == 'workflow_dispatch' || vars.AUTO_DRAFT == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install FFmpeg and fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install -r requirements.txt
+      - name: Write draft
+        if: github.event_name == 'schedule' || inputs.step == 'draft'
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python studio.py draft
+      - name: Render my approved draft
+        if: inputs.step == 'render'
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          DRAFT_ID: ${{ inputs.draft_id }}
+        run: python studio.py render "$DRAFT_ID"
+      - uses: actions/upload-artifact@v4
+        if: inputs.step == 'render'
+        with:
+          name: short
+          path: |
+            output/short.mp4
+            output/meta.json
+      - name: Upload to YouTube
+        if: inputs.step == 'render' && inputs.upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          PRIVACY: ${{ inputs.privacy }}
+        run: python upload_youtube.py
+      - name: Remember used topics
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add history.json
+          [ -d drafts ] && git add drafts
+          git diff --cached --quiet || (git commit -m "Update history" && git pull --rebase && git push)
