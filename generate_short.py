@@ -1,4 +1,4 @@
-"""Build a vertical 9:16 Short: Groq script -> voice -> Pexels clips -> FFmpeg."""
+"""Build a vertical 9:16 Short: Groq script -> voice -> Pixabay clips -> FFmpeg."""
 import asyncio
 import json
 import os
@@ -54,38 +54,22 @@ def speak(text, voice, path):
 
 
 def get_clip(query, path, used_ids):
-    for q in (query, "nature"):
-        r = requests.get("https://api.pexels.com/videos/search",
-                         headers={"Authorization": os.environ["PEXELS_API_KEY"]},
-                         params={"query": q, "orientation": "portrait", "per_page": 15},
-                         timeout=60)
-        r.raise_for_status()
-        videos = [v for v in r.json().get("videos", []) if v["id"] not in used_ids]
+    """Stock video from Pixabay."""
+    for q in (query[:100], "nature"):
+        r = requests.get("https://pixabay.com/api/videos/",
+                         params={"key": os.environ["PIXABAY_API_KEY"], "q": q,
+                                 "per_page": 20, "safesearch": "true"}, timeout=60)
+        if not r.ok:  # never print the URL, it contains the key
+            raise SystemExit(f"Pixabay error {r.status_code}. Check PIXABAY_API_KEY.")
+        videos = [v for v in r.json().get("hits", []) if v["id"] not in used_ids]
         random.shuffle(videos)
         for v in videos:
-            files = [f for f in v["video_files"]
-                     if f.get("file_type") == "video/mp4" and (f.get("height") or 0) >= 960]
-            if not files:
-                continue
-            best = min(files, key=lambda f: abs(f["height"] - 1920))
-            with requests.get(best["link"], stream=True, timeout=120) as d:
-                d.raise_for_status()
-                with open(path, "wb") as fh:
-                    for chunk in d.iter_content(1 << 20):
-                        fh.write(chunk)
-            used_ids.add(v["id"])
-            return v.get("user", {}).get("name", "Pexels")
-    key = os.getenv("PIXABAY_API_KEY")
-    if key:
-        r = requests.get("https://pixabay.com/api/videos/",
-                         params={"key": key, "q": query[:100], "per_page": 10}, timeout=60)
-        r.raise_for_status()
-        for v in r.json().get("hits", []):
-            f = v["videos"].get("medium") or {}
-            if f.get("url"):
-                with requests.get(f["url"], stream=True, timeout=120) as d:
+            url = (v["videos"].get("medium") or {}).get("url")
+            if url:
+                with requests.get(url, timeout=120) as d:
                     d.raise_for_status()
                     path.write_bytes(d.content)
+                used_ids.add(v["id"])
                 return f"{v.get('user', 'creator')} (Pixabay)"
     raise SystemExit(f"No stock video found for '{query}'")
 
