@@ -1,0 +1,42 @@
+{
+  "approved": false,
+  "title": "Tardigrade: The Tiny Beast That Beats Space and Extinction",
+  "my_opening": "",
+  "my_take": "",
+  "scenes": [
+    {
+      "text": "What tiny creature can survive the vacuum of outer space, where no air exists?",
+      "search": "microscopic water bear space"
+    },
+    {
+      "text": "It sounds like sci‑fi, but the real animal is the tardigrade—an eight‑legged micro‑beast just half a millimeter long, and can enter a dehydrated 'tun' state.",
+      "search": "tardigrade under microscope"
+    },
+    {
+      "text": "Could any living thing endure both boiling water and liquid nitrogen without dying?",
+      "search": "extreme temperature experiment"
+    },
+    {
+      "text": "Research shows tardigrades survive extreme heat, freezing cold, intense radiation, dehydration and even the emptiness of space—conditions lethal to most life.",
+      "search": "tardigrade extreme conditions"
+    },
+    {
+      "text": "Ever wonder how long these tiny survivors have existed on Earth?",
+      "search": "Cambrian fossil tardigrade"
+    },
+    {
+      "text": "Fossils confirm tardigrades have been around for about 500 million years, outliving dinosaurs and countless climate shifts.",
+      "search": "ancient micro animal fossil"
+    }
+  ],
+  "description": "Discover how the microscopic water bear survives the harshest environments, from boiling water to outer space. Learn the ancient origins that make tardigrades true survivors of Earth’s history.",
+  "tags": [
+    "tardigrade",
+    "water bear",
+    "extreme survival",
+    "micro animal",
+    "amazing facts"
+  ],
+  "format": "myth_or_fact",
+  "source": "https://en.wikipedia.org/wiki/Tardigrade"
+}
