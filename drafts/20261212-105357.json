@@ -1,38 +1,36 @@
 {
-  "approved": false,
-  "title": "Guess How Heavy Your Brain Is? Amazing Brain Facts!",
-  "my_opening": "",
-  "my_take": "",
+  "approved": true,
+  "title": "Tardigrade: The Tiny Beast That Beats Space and Extinction",
+  "my_opening": "Meet the toughest little animal I know.",
+  "my_take": "I find it amazing that something this small can be this tough. What surprised you most?",
   "scenes": [
     {
-      "text": "Your brain weighs less than a laptop—can you guess its weight?",
-      "search": "brain weight"
+      "text": "What tiny creature can survive the vacuum of outer space, where no air exists?",
+      "search": "space"
     },
     {
-      "text": "Most people think it's about two percent of body weight; the average adult brain is roughly 1.2 to 1.4 kilograms.",
-      "search": "brain mass"
+      "text": "It sounds like sci-fi, but meet the tardigrade: an eight-legged animal about half a millimeter long that can dry into a dormant 'tun' state.",
+      "search": "microscope"
     },
     {
-      "text": "The cerebrum, the largest brain region, contains two hemispheres, each with a grey‑matter cortex and a white‑matter core, divided into frontal, parietal, temporal and occipital lobes.",
-      "search": "cerebrum anatomy"
+      "text": "Could an animal survive extreme heat and cold just by drying itself out?",
+      "search": "boiling water"
     },
     {
-      "text": "More than 86 billion neurons and a comparable number of glial cells create the intricate networks that drive thought, movement and sensation.",
-      "search": "neurons"
+      "text": "Research shows that dried, dormant tardigrades can survive extreme cold, heat, radiation and even exposure to space.",
+      "search": "moss"
     },
     {
-      "text": "Your brain is suspended in cerebrospinal fluid, protected by the skull, meninges and the blood‑brain barrier, yet it remains vulnerable to stroke and disease.",
-      "search": "brain protection"
+      "text": "Ever wonder how long these tiny survivors have existed on Earth?",
+      "search": "fossil"
+    },
+    {
+      "text": "Fossil relatives of tardigrades date back about 500 million years, long before the first dinosaurs.",
+      "search": "rocks"
     }
   ],
-  "description": "We challenge you to guess the brain's weight and key stats, then reveal the science. Discover surprising facts about size, structure, neurons, and protection.",
-  "tags": [
-    "human brain",
-    "amazing facts",
-    "neuroscience",
-    "brain weight",
-    "neurons"
-  ],
+  "description": "Discover how dried, dormant tardigrades survive extreme conditions, even outer space, and how far back their relatives go.",
+  "tags": ["tardigrade", "water bear", "extreme survival", "micro animal", "amazing facts"],
   "format": "myth_or_fact",
-  "source": "https://en.wikipedia.org/wiki/Human_brain"
+  "source": "https://en.wikipedia.org/wiki/Tardigrade"
 }
