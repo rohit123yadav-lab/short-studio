@@ -1,0 +1,38 @@
+{
+  "approved": false,
+  "title": "Guess How Heavy Your Brain Is? Amazing Brain Facts!",
+  "my_opening": "",
+  "my_take": "",
+  "scenes": [
+    {
+      "text": "Your brain weighs less than a laptop—can you guess its weight?",
+      "search": "brain weight"
+    },
+    {
+      "text": "Most people think it's about two percent of body weight; the average adult brain is roughly 1.2 to 1.4 kilograms.",
+      "search": "brain mass"
+    },
+    {
+      "text": "The cerebrum, the largest brain region, contains two hemispheres, each with a grey‑matter cortex and a white‑matter core, divided into frontal, parietal, temporal and occipital lobes.",
+      "search": "cerebrum anatomy"
+    },
+    {
+      "text": "More than 86 billion neurons and a comparable number of glial cells create the intricate networks that drive thought, movement and sensation.",
+      "search": "neurons"
+    },
+    {
+      "text": "Your brain is suspended in cerebrospinal fluid, protected by the skull, meninges and the blood‑brain barrier, yet it remains vulnerable to stroke and disease.",
+      "search": "brain protection"
+    }
+  ],
+  "description": "We challenge you to guess the brain's weight and key stats, then reveal the science. Discover surprising facts about size, structure, neurons, and protection.",
+  "tags": [
+    "human brain",
+    "amazing facts",
+    "neuroscience",
+    "brain weight",
+    "neurons"
+  ],
+  "format": "myth_or_fact",
+  "source": "https://en.wikipedia.org/wiki/Human_brain"
+}
